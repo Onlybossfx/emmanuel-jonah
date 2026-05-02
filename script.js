@@ -1,388 +1,247 @@
-// ========== PARTICLE BACKGROUND ==========
-const canvas = document.getElementById('particle-canvas');
-const ctx = canvas.getContext('2d');
+(function(){
+    // ==================== TYPING ANIMATION ====================
+    const typedElement = document.getElementById('typed-text');
+    if(typedElement) {
+        const phrases = [
+            "Frontend Developer",
+            "UI/UX Designer",
+            "Creative Builder",
+            "Let us connect"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let currentText = '';
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let particles = [];
-const particleCount = 100;
-const mouse = { x: null, y: null, radius: 150 };
-
-// Particle class
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = Math.random() * 0.5 - 0.25;
-        this.speedY = Math.random() * 0.5 - 0.25;
-        this.color = `rgba(255, 255, 255, ${Math.random() * 0.4 + 0.1})`;
-    }
-
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        // Boundary check
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
-
-        // Mouse interaction
-        if (mouse.x !== null && mouse.y !== null) {
-            const dx = mouse.x - this.x;
-            const dy = mouse.y - this.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < mouse.radius) {
-                const angle = Math.atan2(dy, dx);
-                const force = (mouse.radius - distance) / mouse.radius;
-                this.x -= Math.cos(angle) * force * 8;
-                this.y -= Math.sin(angle) * force * 8;
-            }
-        }
-    }
-
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-    }
-}
-
-// Initialize particles
-function initParticles() {
-    particles = [];
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-}
-
-// Animate particles
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(particle => {
-        particle.update();
-        particle.draw();
-    });
-    
-    // Connect particles with lines
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < 100) {
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - distance/100)})`;
-                ctx.lineWidth = 0.5;
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.stroke();
-            }
-        }
-    }
-    
-    requestAnimationFrame(animateParticles);
-}
-
-// Handle mouse movement
-window.addEventListener('mousemove', (e) => {
-    mouse.x = e.x;
-    mouse.y = e.y;
-});
-
-window.addEventListener('mouseout', () => {
-    mouse.x = null;
-    mouse.y = null;
-});
-
-// Handle resize
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    initParticles();
-});
-
-// ========== SLIDER FUNCTIONALITY ==========
-class Slider {
-    constructor(containerSelector, sliderSelector, prevBtnSelector, nextBtnSelector, dotsSelector) {
-        this.container = document.querySelector(containerSelector);
-        if (!this.container) return;
-        
-        this.slider = this.container.querySelector(sliderSelector);
-        this.prevBtn = this.container.querySelector(prevBtnSelector);
-        this.nextBtn = this.container.querySelector(nextBtnSelector);
-        this.dots = this.container.querySelectorAll(dotsSelector);
-        this.slides = this.slider.querySelectorAll('.slide');
-        this.currentIndex = 0;
-        this.totalSlides = this.slides.length;
-        this.autoSlideInterval = null;
-        this.autoSlideDelay = 5000;
-
-        this.init();
-    }
-
-    init() {
-        if (!this.slider || this.totalSlides === 0) return;
-        
-        this.updateSlider();
-        this.prevBtn?.addEventListener('click', () => this.prevSlide());
-        this.nextBtn?.addEventListener('click', () => this.nextSlide());
-        
-        this.dots?.forEach((dot, index) => {
-            dot.addEventListener('click', () => this.goToSlide(index));
-        });
-        
-        this.startAutoSlide();
-        
-        // Pause auto-slide on hover
-        this.container?.addEventListener('mouseenter', () => this.stopAutoSlide());
-        this.container?.addEventListener('mouseleave', () => this.startAutoSlide());
-    }
-
-    updateSlider() {
-        this.slider.style.transform = `translateX(-${this.currentIndex * 100}%)`;
-        this.dots?.forEach((dot, index) => {
-            dot.classList.toggle('active', index === this.currentIndex);
-        });
-    }
-
-    nextSlide() {
-        this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
-        this.updateSlider();
-    }
-
-    prevSlide() {
-        this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
-        this.updateSlider();
-    }
-
-    goToSlide(index) {
-        this.currentIndex = index;
-        this.updateSlider();
-    }
-
-    startAutoSlide() {
-        if (this.autoSlideInterval) clearInterval(this.autoSlideInterval);
-        this.autoSlideInterval = setInterval(() => this.nextSlide(), this.autoSlideDelay);
-    }
-
-    stopAutoSlide() {
-        if (this.autoSlideInterval) {
-            clearInterval(this.autoSlideInterval);
-            this.autoSlideInterval = null;
-        }
-    }
-}
-
-// Initialize web slider only
-const webSlider = new Slider(
-    '#web-projects .slider-container',
-    '.web-slider',
-    '#web-projects .prev-btn',
-    '#web-projects .next-btn',
-    '#web-projects .dot'
-);
-
-// ========== FORMSPREE FORM SUBMISSION ==========
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(contactForm);
-        const submitButton = contactForm.querySelector('button[type="submit"]');
-        const originalButtonText = submitButton.textContent;
-        
-        // Disable submit button and show loading state
-        submitButton.disabled = true;
-        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        
-        // Clear previous status
-        if (formStatus) {
-            formStatus.textContent = '';
-            formStatus.className = 'form-status';
-        }
-        
-        try {
-            const response = await fetch(contactForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-            
-            if (response.ok) {
-                // Success
-                if (formStatus) {
-                    formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-                    formStatus.className = 'form-status success';
-                }
-                
-                // Show alert as fallback
-                alert('Thank you! Your message has been sent successfully. I\'ll get back to you soon.');
-                
-                // Reset form
-                contactForm.reset();
-                
-                // Hide success message after 5 seconds
-                if (formStatus) {
-                    setTimeout(() => {
-                        formStatus.textContent = '';
-                        formStatus.className = 'form-status';
-                    }, 5000);
-                }
+        function typeEffect() {
+            const fullText = phrases[phraseIndex];
+            if (isDeleting) {
+                currentText = fullText.substring(0, charIndex - 1);
+                charIndex--;
             } else {
-                // Server error
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Server error occurred');
+                currentText = fullText.substring(0, charIndex + 1);
+                charIndex++;
             }
-        } catch (error) {
-            // Network or other error
-            console.error('Form submission error:', error);
-            
-            if (formStatus) {
-                formStatus.textContent = 'Oops! There was a problem sending your message. Please try again.';
-                formStatus.className = 'form-status error';
+            typedElement.textContent = currentText;
+
+            if (!isDeleting && charIndex === fullText.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000); // pause before deleting
+                return;
             }
-            
-            // Show error alert
-            alert('Oops! There was a problem sending your message. Please try again or contact me directly via email.');
-        } finally {
-            // Re-enable submit button
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(typeEffect, 200);
+                return;
+            }
+            const speed = isDeleting ? 60 : 100;
+            setTimeout(typeEffect, speed);
         }
-    });
-}
+        typeEffect();
+    }
 
-// ========== MOBILE MENU TOGGLE ==========
-const menuToggle = document.getElementById('menu-toggle');
-const navLinks = document.querySelector('.nav-links');
-
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        menuToggle.innerHTML = navLinks.classList.contains('active') 
-            ? '<i class="fas fa-times"></i>' 
-            : '<i class="fas fa-bars"></i>';
-    });
-
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    // Custom cursor (gold)
+    const dot = document.querySelector('.cursor-dot');
+    const outline = document.querySelector('.cursor-outline');
+    if(dot && outline){
+        window.addEventListener('mousemove', (e) => {
+            dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+            outline.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         });
-    });
-}
-
-// ========== SMOOTH SCROLLING ==========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            const navHeight = document.querySelector('.glass-nav').offsetHeight;
-            window.scrollTo({
-                top: targetElement.offsetTop - navHeight - 20,
-                behavior: 'smooth'
+        const hoverTargets = document.querySelectorAll('a, button, .btn, .social-link, .slide-links a, .dot, .slider-btn');
+        hoverTargets.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outline.style.transform = `translate(-50%, -50%) scale(1.5)`;
+                outline.style.borderColor = '#D9B878';
             });
-        }
+            el.addEventListener('mouseleave', () => {
+                outline.style.transform = `translate(-50%, -50%) scale(1)`;
+                outline.style.borderColor = '#C5A267';
+            });
+        });
+    }
+
+    // Magnetic buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width/2;
+            const y = e.clientY - rect.top - rect.height/2;
+            btn.style.transform = `translate(${x*0.2}px, ${y*0.2}px)`;
+        });
+        btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0px, 0px)');
     });
-});
 
-// ========== SET CURRENT YEAR IN FOOTER ==========
-const currentYearElement = document.getElementById('current-year');
-if (currentYearElement) {
-    currentYearElement.textContent = new Date().getFullYear();
-}
-
-// ========== BACK TO TOP BUTTON ==========
-const backToTop = document.querySelector('.back-to-top');
-if (backToTop) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 500) {
-            backToTop.style.opacity = '1';
-            backToTop.style.visibility = 'visible';
-        } else {
-            backToTop.style.opacity = '0';
-            backToTop.style.visibility = 'hidden';
+    // Golden particles
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth, height = window.innerHeight;
+    let particles = [];
+    const PARTICLE_COUNT = 80;
+    const mouse = { x: null, y: null, radius: 160 };
+    function resizeCanvas(){
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+    }
+    class Particle {
+        constructor(){
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.size = Math.random() * 2.2 + 0.8;
+            this.speedX = (Math.random() - 0.5) * 0.4;
+            this.speedY = (Math.random() - 0.5) * 0.4;
+            this.color = `rgba(197, 162, 103, ${Math.random() * 0.5 + 0.2})`;
         }
-    });
-}
-
-// ========== SCROLL ANIMATIONS ==========
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in');
+        update(){
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if(this.x > width) this.x = 0;
+            if(this.x < 0) this.x = width;
+            if(this.y > height) this.y = 0;
+            if(this.y < 0) this.y = height;
+            if(mouse.x && mouse.y){
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.hypot(dx,dy);
+                if(dist < mouse.radius){
+                    const angle = Math.atan2(dy,dx);
+                    const force = (mouse.radius - dist)/mouse.radius;
+                    this.x -= Math.cos(angle) * force * 4;
+                    this.y -= Math.sin(angle) * force * 4;
+                }
+            }
         }
-    });
-}, observerOptions);
-
-// Observe sections for scroll animations
-document.querySelectorAll('.section').forEach(section => {
-    observer.observe(section);
-});
-
-// ========== INITIALIZE EVERYTHING ==========
-window.addEventListener('DOMContentLoaded', () => {
-    initParticles();
+        draw(){
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+    }
+    function initParticles(){
+        particles = [];
+        for(let i=0;i<PARTICLE_COUNT;i++) particles.push(new Particle());
+    }
+    function animateParticles(){
+        if(!ctx) return;
+        ctx.clearRect(0,0,width,height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        for(let i=0;i<particles.length;i++){
+            for(let j=i+1;j<particles.length;j++){
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.hypot(dx,dy);
+                if(dist < 110){
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(197,162,103,${0.12 * (1 - dist/110)})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animateParticles);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+    resizeCanvas();
     animateParticles();
-    
-    // Add loading animation
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-    
-    console.log('Portfolio loaded successfully! 🚀');
-});
 
-// ========== TOUCH SUPPORT FOR SLIDERS ==========
-let touchStartX = 0;
-let touchEndX = 0;
-
-if (webSlider.container) {
-    webSlider.container.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    });
-
-    webSlider.container.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    });
-
-    function handleSwipe() {
-        const swipeThreshold = 50;
-        const difference = touchStartX - touchEndX;
-        
-        if (Math.abs(difference) > swipeThreshold) {
-            if (difference > 0) {
-                webSlider.nextSlide();
-            } else {
-                webSlider.prevSlide();
-            }
+    // Slider
+    class Slider {
+        constructor(containerSel, sliderSel, prevSel, nextSel, dotsSel){
+            this.container = document.querySelector(containerSel);
+            if(!this.container) return;
+            this.slider = this.container.querySelector(sliderSel);
+            this.prev = this.container.querySelector(prevSel);
+            this.next = this.container.querySelector(nextSel);
+            this.dots = this.container.querySelectorAll(dotsSel);
+            this.slides = this.slider?.querySelectorAll('.slide') || [];
+            this.index = 0;
+            this.total = this.slides.length;
+            if(this.total) this.init();
         }
+        init(){
+            this.updateSlider();
+            this.prev?.addEventListener('click',()=> this.prevSlide());
+            this.next?.addEventListener('click',()=> this.nextSlide());
+            this.dots.forEach((dot,i)=> dot.addEventListener('click',()=> this.goToSlide(i)));
+            let auto = setInterval(()=> this.nextSlide(), 5500);
+            this.container.addEventListener('mouseenter',()=> clearInterval(auto));
+            this.container.addEventListener('mouseleave',()=> { auto = setInterval(()=> this.nextSlide(), 5500); });
+        }
+        updateSlider(){
+            this.slider.style.transform = `translateX(-${this.index * 100}%)`;
+            this.dots.forEach((d,i)=> d.classList.toggle('active', i===this.index));
+        }
+        nextSlide(){ this.index = (this.index+1)%this.total; this.updateSlider(); }
+        prevSlide(){ this.index = (this.index-1+this.total)%this.total; this.updateSlider(); }
+        goToSlide(i){ this.index = i; this.updateSlider(); }
     }
-}
+    new Slider('#web-projects .slider-container','.web-slider','.prev-btn','.next-btn','.dot');
+
+    // Form handler
+    const form = document.getElementById('contact-form');
+    const statusDiv = document.getElementById('form-status');
+    if(form){
+        form.addEventListener('submit', async(e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            const data = new FormData(form);
+            try{
+                const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+                if(res.ok){
+                    statusDiv.className = 'form-status success';
+                    statusDiv.innerText = 'Message sent — I’ll reply swiftly.';
+                    form.reset();
+                    setTimeout(()=>{ statusDiv.className = 'form-status'; }, 5000);
+                } else throw new Error();
+            } catch(err){
+                statusDiv.className = 'form-status error';
+                statusDiv.innerText = 'Error sending. Please email me directly.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = original;
+            }
+        });
+    }
+
+    // Mobile menu
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    if(toggle && nav){
+        toggle.addEventListener('click',()=> {
+            nav.classList.toggle('active');
+            toggle.innerHTML = nav.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click',()=> { nav.classList.remove('active'); toggle.innerHTML = '<i class="fas fa-bars"></i>'; }));
+    }
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e){
+            const hash = this.getAttribute('href');
+            if(hash==="#") return;
+            const target = document.querySelector(hash);
+            if(target){
+                e.preventDefault();
+                const offset = document.querySelector('.glass-nav')?.offsetHeight || 80;
+                window.scrollTo({ top: target.offsetTop - offset - 15, behavior: 'smooth' });
+            }
+        });
+    });
+    document.getElementById('current-year').innerText = new Date().getFullYear();
+    // Intersection Observer for sections
+    const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('animate-in'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.section').forEach(section => observer.observe(section));
+})();
