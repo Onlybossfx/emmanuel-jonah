@@ -1,220 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Emmanuel Jonah · Frontend & UI/UX Craftsmanship</title>
-    <!-- Google Fonts: Elegant Serif + Modern Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmLedger Pro | Crop & Livestock Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <canvas id="particle-canvas"></canvas>
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="brand">FarmLedger <span>Pro</span></h1>
+      <nav>
+        <a href="#tracker">Tracker</a>
+        <a href="#records">Records</a>
+        <a href="#profit">Profit Check</a>
+        <a href="#markets">Markets</a>
+        <a href="#guide">Self-Help Kit</a>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="glass-nav">
-        <div class="nav-container">
-            <a href="#" class="logo">Jonah<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#web-projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
-        </div>
-    </nav>
-
-    <section id="home" class="hero">
-        <div class="container hero-content">
-            <h1 class="hero-title">Emmanuel <span class="highlight">Ephraim Jonah</span></h1>
-            <div class="typed-container">
-                <span id="typed-text"></span>
-            </div>
-            <p class="hero-desc">Crafting immersive digital experiences where code meets elegance — pixel-perfect, human-centered, and timeless.</p>
-            <div class="hero-buttons">
-                <a href="#web-projects" class="btn btn-primary">Explore work</a>
-                <a href="#contact" class="btn btn-secondary">Collaborate</a>
-            </div>
-        </div>
-        <a href="#about" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+  <main>
+    <section class="hero container">
+      <div>
+        <p class="pill">For crop farmers & livestock keepers</p>
+        <h2>Monitor from <span>planting/breeding</span> to <span>marketing</span> with practical daily advice.</h2>
+        <p class="sub">A smart farm record book, progress tracker, nearby market finder, and profit coach in one place.</p>
+      </div>
     </section>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About <span class="highlight">Me</span></h2>
-            <div class="glass-card about-card">
-                <div class="about-content">
-                    <p>I'm a frontend developer & UI/UX designer driven by detail and storytelling. With a sharp eye for branding and a passion for accessible interfaces, I transform ideas into fluid, memorable web experiences.</p>
-                    <p>My background in visual design merges with modern frontend engineering — I don't just build sites; I craft interactive narratives that resonate. Every component, every micro‑interaction is deliberate.</p>
-                    <div class="gold-divider"></div>
-                    <div class="about-links">
-                        <a href="https://github.com/Onlybossfx" class="social-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://www.linkedin.com/in/emmanuel-jonah-6504b0370" class="social-link" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                        <a href="#" class="social-link"><i class="fas fa-file-pdf"></i> Resume (PDF)</a>
-                    </div>
-                </div>
-            </div>
+    <section id="tracker" class="container card">
+      <h3>🌱 Crop & Livestock Tracker</h3>
+      <div class="grid two">
+        <div>
+          <h4>Add farm activity</h4>
+          <form id="activity-form">
+            <label>Farm type
+              <select id="farmType" required>
+                <option value="Crop">Crop</option>
+                <option value="Livestock">Livestock</option>
+              </select>
+            </label>
+            <label>Name (crop or animal batch)
+              <input id="itemName" placeholder="e.g. Maize Plot A / Broiler Batch 1" required />
+            </label>
+            <label>Stage
+              <input id="stage" placeholder="e.g. Planting, Weeding, Vaccination" required />
+            </label>
+            <label>Date
+              <input id="activityDate" type="date" required />
+            </label>
+            <label>Notes
+              <textarea id="notes" placeholder="Condition, weather, feed, disease signs..."></textarea>
+            </label>
+            <button type="submit">Save Activity</button>
+          </form>
         </div>
+        <div>
+          <h4>Recent activities</h4>
+          <ul id="activity-list" class="list"></ul>
+        </div>
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title">Expertise<span class="highlight"> & Tools</span></h2>
-            <div class="skills-grid">
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fab fa-html5"></i></div><h3>HTML5</h3><p>Semantic, accessible, SEO‑ready architecture</p></div>
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fab fa-css3-alt"></i></div><h3>CSS3</h3><p>Responsive, animations, Grid/Flex, custom properties</p></div>
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fab fa-js"></i></div><h3>JavaScript (ES6+)</h3><p>Interactive UIs, DOM, async patterns, micro‑interactions</p></div>
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fas fa-palette"></i></div><h3>UI/UX Design</h3><p>Wireframing, prototyping, design systems, Figma</p></div>
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fas fa-pen-nib"></i></div><h3>Logo & Branding</h3><p>Vector graphics, identity design, Illustrator</p></div>
-                <div class="glass-card skill-card"><div class="skill-icon"><i class="fab fa-react"></i></div><h3>React (Learning)</h3><p>Component‑driven architectures & state management</p></div>
-            </div>
+    <section id="records" class="container card">
+      <h3>📒 Record Book: Capital vs Sales</h3>
+      <div class="grid two">
+        <form id="finance-form">
+          <label>Capital invested ($)
+            <input id="capital" type="number" min="0" step="0.01" required />
+          </label>
+          <label>Total sales ($)
+            <input id="sales" type="number" min="0" step="0.01" required />
+          </label>
+          <button type="submit">Analyze Performance</button>
+        </form>
+        <div class="finance-output" id="finance-output">
+          Enter your capital and sales to see if you're gaining or losing.
         </div>
+      </div>
     </section>
 
-    <section id="web-projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Featured <span class="highlight">Creations</span></h2>
-            <div class="slider-container">
-                <div class="slider web-slider">
-                    <!-- Slide 1 - AUTOCAREPLUS -->
-                    <div class="slide glass-card">
-                        <div class="slide-image">
-                            <a href="https://autocareplus.vercel.app/" target="_blank">
-                                <img src="logos.png" alt="Autocareplus">
-                            </a>
-                        </div>
-                        <div class="slide-content">
-                            <h3>AUTOCAREPLUS</h3>
-                            <p>Car rental & service platform – first deployment showcase.</p>
-                            <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-                            <div class="slide-links">
-                                <a href="https://autocareplus.vercel.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#"><i class="fab fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 2 - ProfileForge -->
-                    <div class="slide glass-card">
-                        <div class="slide-image">
-                            <a href="https://profileforge.vercel.app/" target="_blank">
-                                <img src="logo2.jpg" alt="ProfileForge">
-                            </a>
-                        </div>
-                        <div class="slide-content">
-                            <h3>ProfileForge</h3>
-                            <p>Real‑time resume builder with Formspree backend.</p>
-                            <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>Formspree</span></div>
-                            <div class="slide-links">
-                                <a href="https://profileforge.vercel.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#"><i class="fab fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 3 - QRIFY -->
-                    <div class="slide glass-card">
-                        <div class="slide-image">
-                            <a href="https://qrify-sage.vercel.app" target="_blank">
-                                <img src="qrify.png" alt="QRIFY">
-                            </a>
-                        </div>
-                        <div class="slide-content">
-                            <h3>QRIFY</h3>
-                            <p>Barcode & QR generator with API & local storage.</p>
-                            <div class="tech-tags"><span>API</span><span>LocalStorage</span><span>JS</span></div>
-                            <div class="slide-links">
-                                <a href="https://qrify-sage.vercel.app" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#"><i class="fab fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 4 - Ibeto Hotels -->
-                    <div class="slide glass-card">
-                        <div class="slide-image">
-                            <a href="https://onlybossfx.github.io/Hotel-website-/" target="_blank">
-                                <img src="ibeto.jpg" alt="Ibeto Hotels">
-                            </a>
-                        </div>
-                        <div class="slide-content">
-                            <h3>Ibeto Hotels</h3>
-                            <p>Sophisticated hotel demo with immersive aesthetics.</p>
-                            <div class="tech-tags"><span>HTML/CSS</span><span>JS</span><span>Responsive</span></div>
-                            <div class="slide-links">
-                                <a href="https://onlybossfx.github.io/Hotel-website-/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#"><i class="fab fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 5 - What's next? -->
-                    <div class="slide glass-card">
-                        <div class="slide-image">
-                            <a href="#contact">
-                                <img src="next.png" alt="Next project">
-                            </a>
-                        </div>
-                        <div class="slide-content">
-                            <h3>What's next?</h3>
-                            <p>Your vision, my craftsmanship — let's build something iconic.</p>
-                            <div class="tech-tags"><span>✦</span><span>✦</span><span>✦</span></div>
-                            <div class="slide-links">
-                                <a href="#contact"><i class="fas fa-handshake"></i> Let's connect</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-                <div class="slider-dots">
-                    <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                </div>
-            </div>
-        </div>
+    <section id="markets" class="container card">
+      <h3>🗺️ Nearby Market Map</h3>
+      <p>Set your location and explore local produce/livestock markets around you.</p>
+      <div class="map-wrap">
+        <iframe
+          title="Nearby farm markets"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-1.5%2C6.5%2C5.5%2C13.5&layer=mapnik"
+          loading="lazy"></iframe>
+      </div>
+      <p class="hint">Tip: Replace this with Google Maps API/OpenStreetMap geolocation for live nearby market pins.</p>
     </section>
 
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Let’s <span class="highlight">Collaborate</span></h2>
-            <div class="contact-wrapper">
-                <div class="glass-card contact-form-card">
-                    <h3>Send a note</h3>
-                    <form id="contact-form" action="https://formspree.io/f/mykgevan" method="POST">
-                        <input type="text" name="name" placeholder="Full name" required>
-                        <input type="email" name="email" placeholder="Email address" required>
-                        <textarea name="message" placeholder="Tell me about your vision..." rows="5" required></textarea>
-                        <input type="hidden" name="_subject" value="New message from luxury portfolio">
-                        <input type="text" name="_gotcha" style="display:none">
-                        <button type="submit" class="btn btn-primary">Send message</button>
-                        <div id="form-status" class="form-status"></div>
-                    </form>
-                </div>
-                <div class="glass-card contact-info">
-                    <h3>Connect directly</h3>
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:emmaephraim2006@gmail.com" style="color:inherit; text-decoration:none;">emmaephraim2006@gmail.com</a></p>
-                    <p><i class="fas fa-phone-alt"></i> <a href="tel:+2349061743543" style="color:inherit;">+234 906 174 3543</a></p>
-                    <div class="social-icons">
-                        <a href="https://wa.me/2349061743543" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://github.com/Onlybossfx" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/emmanuel-jonah-6504b0370" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/onlybossfx" target="_blank"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-            </div>
+    <section id="guide" class="container card">
+      <h3>🧰 Self-Help Kit (Rule Book for Newbies)</h3>
+      <div class="grid two">
+        <div>
+          <h4>Crop checklist</h4>
+          <ul class="list static">
+            <li>Check soil moisture daily and avoid overwatering.</li>
+            <li>Observe leaf color for nutrient deficiency signs.</li>
+            <li>Use crop rotation and pest scouting every week.</li>
+            <li>Record fertilizer and pesticide usage dates.</li>
+            <li>Harvest at maturity index and store properly.</li>
+          </ul>
         </div>
+        <div>
+          <h4>Livestock checklist</h4>
+          <ul class="list static">
+            <li>Provide clean water and balanced feed every day.</li>
+            <li>Maintain vaccination and deworming schedule.</li>
+            <li>Watch for abnormal behavior, fever, or low appetite.</li>
+            <li>Keep pens clean, dry, and ventilated.</li>
+            <li>Track weight gain, mortality, and treatment records.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="advice-box" class="advice-box"></div>
     </section>
+  </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>© <span id="current-year"></span> Emmanuel Jonah — designed & developed with intent.</p>
-            <a href="#home" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-        </div>
-    </footer>
+  <footer class="container footer">
+    <p>FarmLedger Pro • Helping farmers make better decisions from field/barn to market.</p>
+  </footer>
 
-    <!-- External JavaScript -->
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
